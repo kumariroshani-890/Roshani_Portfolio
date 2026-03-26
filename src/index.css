@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 90%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 185 80% 50%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 185 80% 50%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 185 80% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 20% 7%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 185 80% 50%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 185 80% 50%;
+
+    --glow-primary: 185 80% 50%;
+    --hero-gradient: radial-gradient(ellipse at center, hsl(185 80% 50% / 0.15) 0%, transparent 70%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(200,80%,60%)];
+  }
+  .glow-border {
+    box-shadow: 0 0 15px hsl(185 80% 50% / 0.15), 0 0 30px hsl(185 80% 50% / 0.05);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px hsl(185 80% 50% / 0.5);
+  }
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px hsl(185 80% 50% / 0.1);
+  }
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(185 80% 50% / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(185 80% 50% / 0.4);
+  }
+}
+
+@keyframes rotate-border {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slow-rotate {
+  0% { transform: rotate(0deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1.2); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  0% { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.7s ease-out both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.7s ease-out both;
+}
+
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
+
+@keyframes slide-text-lr {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-text-rl {
+  0% { transform: translateX(100%); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes title-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-slide-text-lr {
+  animation: slide-text-lr 1s ease-out both;
+}
+
+.animate-slide-text-rl {
+  animation: slide-text-rl 1s ease-out both;
+}
+
+.animate-marquee {
+  animation: marquee 15s linear infinite;
+}
+
+.animate-title-float {
+  animation: title-float 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes drift-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.08);
+  }
+}
+
+@keyframes glitter-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateY(-1.5%);
+  }
+}
+
+.portfolio-bg-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.34;
+  animation: drift-glow 20s ease-in-out infinite;
+}
+
+.portfolio-bg-glow--one {
+  width: 40rem;
+  height: 40rem;
+  top: 8rem;
+  left: -12rem;
+  background: radial-gradient(circle, hsl(var(--primary) / 0.22) 0%, transparent 72%);
+}
+
+.portfolio-bg-glow--two {
+  width: 44rem;
+  height: 44rem;
+  right: -16rem;
+  top: 30rem;
+  animation-delay: 3s;
+  background: radial-gradient(circle, hsl(var(--accent) / 0.18) 0%, transparent 72%);
+}
+
+.portfolio-bg-glitter {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(hsl(var(--primary) / 0.14) 1px, transparent 1px),
+    radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+  background-size: 6px 6px, 12px 12px;
+  background-position: 0 0, 28px 30px;
+  animation: glitter-pulse 10s ease-in-out infinite;
+  opacity: 0.22;
+}
+
+.portfolio-bg-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, hsl(var(--foreground) / 0.06), transparent 34%),
+    radial-gradient(circle at 78% 22%, hsl(var(--primary) / 0.08), transparent 30%),
+    linear-gradient(180deg, hsl(var(--background) / 0.08) 0%, hsl(var(--background) / 0.42) 100%);
+  backdrop-filter: blur(8px);
+  opacity: 0.8;
+}
+
+.section-padding > .container,
+footer > .container,
+nav > .container {
+  width: min(100% - 3rem, 88rem);
+  max-width: 88rem;
+}
+
+@media (max-width: 768px) {
+  .section-padding > .container,
+  footer > .container,
+  nav > .container {
+    width: min(100% - 1.5rem, 88rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-bg-glow,
+  .portfolio-bg-glitter {
+    animation: none;
+  }
+}
